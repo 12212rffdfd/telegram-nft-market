@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073b31">
+<title>Winter NFT Market</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#061f1b;--panel:#0d3029;--panel2:#123d33;--gold:#e8c879;--muted:#a9c2b8;--white:#f7f5ed}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1d5142 0,#061f1b 45%);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:680px;margin:auto;padding:18px 16px 30px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:1.2px;color:var(--gold)}.pill{border:1px solid #477565;border-radius:20px;padding:7px 10px;color:var(--muted);font-size:11px}
+.hero{margin-top:20px;padding:22px;border-radius:24px;background:linear-gradient(135deg,#164a3b,#09271f 75%);border:1px solid #396b58;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:20px;top:15px;font-size:80px;color:#e8c87922}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px}.hero h1{font-size:30px;line-height:1.08;margin:10px 0}.hero p{color:#c3d6cc;margin:0;max-width:290px;font-size:13px}.actions{display:flex;gap:8px;margin-top:18px}.btn{border:0;border-radius:14px;padding:12px 15px;font-weight:750;background:var(--gold);color:#18271f}.btn.secondary{background:#ffffff12;color:var(--white);border:1px solid #547767}
+.section{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}.section h2{font-size:19px;margin:0}.section small{color:var(--muted)}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.tab{white-space:nowrap;border:1px solid #345b4e;background:#0b2a23;color:#c5d6cd;padding:9px 13px;border-radius:20px}.tab.active{background:var(--gold);color:#1b2b22;border-color:var(--gold);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{background:linear-gradient(160deg,#143b31,#0a2922);border:1px solid #2c5748;border-radius:18px;overflow:hidden}.art{height:142px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#d6b66a55,#173d32 65%);font-size:58px}.info{padding:12px}.name{font-weight:800}.desc{font-size:11px;color:var(--muted);margin:4px 0 12px}.buyrow{display:flex;justify-content:space-between;align-items:center;gap:6px}.price{color:var(--gold);font-weight:850;font-size:13px}.buy{padding:8px 11px;border-radius:11px;border:0;background:#e8c879;color:#18271f;font-weight:800}
+.notice{margin-top:18px;padding:13px;border:1px solid #345b4e;background:#0b2a23;border-radius:15px;color:#bdd0c5;font-size:12px;line-height:1.45}.bottom{display:flex;gap:8px;margin-top:16px}.bottom button{flex:1}.empty{display:none;margin-top:14px;color:var(--muted);text-align:center}.foot{text-align:center;color:#719487;font-size:10px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">✦ WINTER NFT MARKET</div><div class="pill">TON · GIFTS</div></div>
+ <div class="hero"><div class="eyebrow">LIMITED DIGITAL COLLECTIBLES</div><h1>Найди свой<br>особенный подарок</h1><p>Коллекционные Telegram Gifts и цифровые предметы TON в одном магазине.</p><div class="actions"><button class="btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Смотреть каталог</button><button class="btn secondary" onclick="showCart()">Корзина <span id="cartCount">0</span></button></div></div>
+ <div class="section"><h2 id="catalog">Каталог</h2><small>Демо-витрина</small></div>
+ <div class="tabs"><button class="tab active" onclick="filter('all',this)">Все</button><button class="tab" onclick="filter('gift',this)">Telegram Gifts</button><button class="tab" onclick="filter('ton',this)">TON NFT</button></div>
+ <div class="grid" id="products">
+  <article class="item" data-kind="gift"><div class="art">🎁</div><div class="info"><div class="name">Golden Present</div><div class="desc">Коллекционный подарок · пример</div><div class="buyrow"><span class="price">250 ⭐</span><button class="buy" onclick="add('Golden Present','250 ⭐')">В корзину</button></div></div></article>
+  <article class="item" data-kind="gift"><div class="art">🧸</div><div class="info"><div class="name">Winter Bear</div><div class="desc">Telegram Gift · пример</div><div class="buyrow"><span class="price">400 ⭐</span><button class="buy" onclick="add('Winter Bear','400 ⭐')">В корзину</button></div></div></article>
+  <article class="item" data-kind="ton"><div class="art">💎</div><div class="info"><div class="name">Emerald Crystal</div><div class="desc">TON NFT · пример</div><div class="buyrow"><span class="price">3.5 TON</span><button class="buy" onclick="add('Emerald Crystal','3.5 TON')">В корзину</button></div></div></article>
+  <article class="item" data-kind="ton"><div class="art">🌙</div><div class="info"><div class="name">Moon Relic</div><div class="desc">Цифровой коллекционный предмет · пример</div><div class="buyrow"><span class="price">2 TON</span><button class="buy" onclick="add('Moon Relic','2 TON')">В корзину</button></div></div></article>
+ </div>
+ <div class="empty" id="empty">В этой категории пока нет товаров.</div>
+ <div class="notice"><b style="color:#e8c879">Важно:</b> сейчас это демонстрационная витрина. Товары и цены примеры; кнопки корзины работают только как просмотр. Реальную оплату Stars/TON и выдачу NFT подключим после настройки защищённого сервера и проверки заказов.</div>
+ <div class="bottom"><button class="btn secondary" onclick="showCart()">Моя корзина</button><button class="btn" onclick="contact()">Поддержка</button></div>
+ <div class="foot">WINTER NFT MARKET · Telegram Mini App</div>
+</div>
+<script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#073b31');tg.setBackgroundColor('#061f1b')}catch(e){}}
+let cart=[];
+function add(name,price){cart.push({name,price});document.getElementById('cartCount').textContent=cart.length;if(tg?.HapticFeedback)tg.HapticFeedback.impactOccurred('light');alert(name+' добавлен в демо-корзину. Реальная покупка пока не подключена.')}
+function filter(kind,el){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');let shown=0;document.querySelectorAll('.item').forEach(x=>{let ok=kind==='all'||x.dataset.kind===kind;x.style.display=ok?'block':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block'}
+function showCart(){if(!cart.length){alert('Корзина пока пуста');return}alert('Демо-корзина:\\n'+cart.map(x=>x.name+' — '+x.price).join('\\n')+'\\n\\nРеальная оплата будет подключена позже.')}
+function contact(){if(tg?.openTelegramLink){tg.openTelegramLink('https://t.me/');}else{alert('Добавим ссылку поддержки после настройки магазина.')}}
+</script>
+</body></html>
